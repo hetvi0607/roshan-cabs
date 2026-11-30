@@ -1,0 +1,192 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="robots"
+        content="noindex,nofollow"
+    >
+
+    <title>Roshan Cabs | Enquiry Management</title>
+
+    <!-- STYLESHEET -->
+
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- ADMIN JAVASCRIPT -->
+
+    <script defer src="/admin.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         HEADER AND NAVIGATION
+    ======================================= -->
+
+    <header>
+
+        <a class="logo" href="/">
+
+            <span class="mark">↗</span>
+
+            Roshan Cabs Admin
+
+        </a>
+
+        <a href="/">
+            Visit website
+        </a>
+
+    </header>
+
+    <!-- ======================================
+         ADMIN MAIN CONTAINER
+    ======================================= -->
+
+    <main class="admin-wrap">
+
+        <!-- ==================================
+             ADMIN LOGIN SECTION
+        =================================== -->
+
+        <section id="login" class="login">
+
+            <h2>Admin sign in</h2>
+
+            <form id="loginForm">
+
+                <label>
+
+                    Password
+
+                    <input
+                        type="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </label>
+
+                <button
+                    class="button full"
+                    type="submit"
+                >
+                    Sign in
+                </button>
+
+            </form>
+
+            <!-- LOGIN ERROR MESSAGE -->
+
+            <p
+                id="loginError"
+                role="status"
+            ></p>
+
+        </section>
+
+        <!-- ==================================
+             ADMIN DASHBOARD
+        =================================== -->
+
+        <section id="dashboard" hidden>
+
+            <!-- DASHBOARD HEADER -->
+
+            <div class="toolbar">
+
+                <h2>Trip enquiries</h2>
+
+                <!-- REFRESH BUTTON -->
+
+                <button
+                    id="refresh"
+                    class="button"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+                <!-- LOGOUT BUTTON -->
+
+                <button
+                    id="logout"
+                    class="button dark"
+                    type="button"
+                >
+                    Sign out
+                </button>
+
+            </div>
+
+            <!-- DASHBOARD STATUS MESSAGE -->
+
+            <p
+                id="message"
+                role="status"
+            ></p>
+
+            <!-- ==================================
+                 ENQUIRY STATISTICS
+            =================================== -->
+
+            <div
+                class="stats"
+                id="stats"
+            ></div>
+
+            <!-- ==================================
+                 SEARCH AND FILTER SECTION
+            =================================== -->
+
+            <div class="toolbar">
+
+                <!-- SEARCH ENQUIRIES -->
+
+                <input
+                    id="search"
+                    type="search"
+                    aria-label="Search enquiries"
+                    placeholder="Search name, phone, route or reference"
+                >
+
+                <!-- FILTER BY BOOKING STATUS -->
+
+                <select
+                    id="filter"
+                    aria-label="Filter status"
+                >
+
+                    <option value="">
+                        All statuses
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ==================================
+                 CUSTOMER ENQUIRY RESULTS
+            =================================== -->
+
+            <div id="results"></div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

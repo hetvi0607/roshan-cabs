@@ -1,4 +1,4 @@
-
+﻿
 // ==========================================
 // ROSHAN CABS — PREMIUM FRONTEND
 // ==========================================
@@ -1454,3 +1454,375 @@ if (document.readyState === 'loading') {
 
 }
 
+
+// ==========================================
+// ROSHAN CABS - MULTI-PAGE INTEGRATION
+// ==========================================
+
+function initializeMultiPageWebsite() {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const tripForm = document.querySelector('#trip');
+
+    const currentPath = window.location.pathname
+        .replace(/\/+$/, '') || '/';
+
+    // ======================================
+    // AUTOMATIC SERVICE SELECTION
+    // ======================================
+
+    if (tripForm) {
+
+        const requestedService =
+            params.get('service');
+
+        const requestedDestination =
+            params.get('destination');
+
+        const requestedVehicle =
+            params.get('vehicle');
+
+        const validServices = [
+
+            'Airport transfer',
+            'Hourly rental',
+            'Outstation trip',
+            'Hyderabad sightseeing',
+            'Group travel'
+
+        ];
+
+        if (
+            requestedService &&
+            validServices.includes(requestedService)
+        ) {
+
+            if (
+                typeof selectService === 'function'
+            ) {
+
+                selectService(requestedService);
+
+            } else {
+
+                tripForm.elements.service.value =
+                    requestedService;
+
+            }
+
+        }
+
+        if (requestedDestination) {
+
+            tripForm.elements.destination.value =
+                requestedDestination.slice(0, 200);
+
+        }
+
+        if (requestedVehicle) {
+
+            const vehicleInput =
+                tripForm.elements.vehicle;
+
+            const allowed = Array.from(
+                vehicleInput.options
+            ).some(option =>
+
+                option.value === requestedVehicle
+
+            );
+
+            if (allowed) {
+
+                vehicleInput.value =
+                    requestedVehicle;
+
+            }
+
+        }
+
+    }
+
+    // ======================================
+    // ACTIVE NAVIGATION LINK
+    // ======================================
+
+    document.querySelectorAll(
+        '#navigation a'
+    ).forEach(link => {
+
+        const target = new URL(
+            link.href,
+            window.location.origin
+        ).pathname;
+
+        const active =
+
+            target === currentPath ||
+
+            (
+                target !== '/' &&
+                currentPath.startsWith(target + '/')
+            );
+
+        if (active) {
+
+            link.setAttribute(
+                'aria-current',
+                'page'
+            );
+
+        } else {
+
+            link.removeAttribute('aria-current');
+
+        }
+
+    });
+
+    // ======================================
+    // PRESERVE INNER PAGE TITLE
+    // ======================================
+
+    const innerPage =
+        document.querySelector('.inner-page');
+
+    if (innerPage) {
+
+        const pageTitle =
+            innerPage.querySelector('h1');
+
+        const titleFromBreadcrumb =
+            innerPage.querySelector(
+                '.breadcrumbs span:last-child'
+            );
+
+        const title =
+            titleFromBreadcrumb?.textContent.trim() ||
+            pageTitle?.textContent.trim() ||
+            'Roshan Cabs';
+
+        // Restore page-specific title after
+        // existing business configuration loads.
+
+        const observer = new MutationObserver(() => {
+
+            const expectedTitle =
+                title + ' | Roshan Cabs';
+
+            if (document.title !== expectedTitle) {
+
+                document.title = expectedTitle;
+
+            }
+
+        });
+
+        const titleElement =
+            document.querySelector('title');
+
+        if (titleElement) {
+
+            observer.observe(titleElement, {
+
+                childList: true,
+
+                subtree: true,
+
+                characterData: true
+
+            });
+
+        }
+
+        document.title =
+            title + ' | Roshan Cabs';
+
+    }
+
+    // ======================================
+    // IMAGE ERROR FALLBACK
+    // ======================================
+
+    document.querySelectorAll(
+        '[data-inner-image]'
+    ).forEach(image => {
+
+        function fallback() {
+
+            image.removeEventListener(
+                'error',
+                fallback
+            );
+
+            image.src = '/car.svg';
+
+        }
+
+        image.addEventListener(
+            'error',
+            fallback
+        );
+
+        if (
+            image.complete &&
+            image.naturalWidth === 0
+        ) {
+
+            fallback();
+
+        }
+
+    });
+
+    // ======================================
+    // FOOTER YEAR
+    // ======================================
+
+    const year =
+        document.querySelector('#year');
+
+    if (year) {
+
+        year.textContent =
+            new Date().getFullYear();
+
+    }
+
+    // ======================================
+    // UPDATE HOMEPAGE SERVICE BUTTONS
+    // ======================================
+
+    const serviceRoutes = {
+
+        'Airport transfer':
+            '/services/airport-transfer',
+
+        'Hourly rental':
+            '/services/hourly-rental',
+
+        'Outstation trip':
+            '/services/outstation',
+
+        'Hyderabad sightseeing':
+            '/services/sightseeing',
+
+        'Group travel':
+            '/services/group-travel'
+
+    };
+
+    if (currentPath === '/') {
+
+        document.querySelectorAll(
+            '#serviceCards .service-card'
+        ).forEach(card => {
+
+            const title =
+                card.querySelector('h3')
+                    ?.textContent.trim();
+
+            const route = serviceRoutes[title];
+
+            const oldButton =
+                card.querySelector('button');
+
+            if (!route || !oldButton) return;
+
+            const link =
+                document.createElement('a');
+
+            link.className = 'card-link';
+
+            link.href = route;
+
+            link.textContent =
+                'Explore Service';
+
+            oldButton.replaceWith(link);
+
+        });
+
+    }
+
+    // ======================================
+    // UPDATE HOMEPAGE DESTINATION BUTTONS
+    // ======================================
+
+    const destinationRoutes = {
+
+        'Srisailam':
+            '/destinations/srisailam',
+
+        'Yadagirigutta':
+            '/destinations/yadadri',
+
+        'Warangal':
+            '/destinations/warangal',
+
+        'Vijayawada':
+            '/destinations/vijayawada',
+
+        'Hyderabad heritage':
+            '/destinations/hyderabad',
+
+        'Ramoji Film City':
+            '/destinations/ramoji'
+
+    };
+
+    if (currentPath === '/') {
+
+        document.querySelectorAll(
+            '#destinationCards .destination-card'
+        ).forEach(card => {
+
+            const title =
+                card.querySelector('h3')
+                    ?.textContent.trim();
+
+            const route =
+                destinationRoutes[title];
+
+            const oldButton =
+                card.querySelector('button');
+
+            if (!route || !oldButton) return;
+
+            const link =
+                document.createElement('a');
+
+            link.className = 'card-link';
+
+            link.href = route;
+
+            link.textContent =
+                'Explore Destination';
+
+            oldButton.replaceWith(link);
+
+        });
+
+    }
+
+    console.log(
+        'Roshan Cabs multi-page integration loaded.'
+    );
+
+}
+
+if (document.readyState === 'loading') {
+
+    document.addEventListener(
+        'DOMContentLoaded',
+        initializeMultiPageWebsite
+    );
+
+} else {
+
+    initializeMultiPageWebsite();
+
+}

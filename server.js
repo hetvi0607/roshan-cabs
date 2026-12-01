@@ -947,6 +947,27 @@ if (m === 'GET' && assetMatch) {
 }
 
 const files = {
+                    // GENERATED INNER ROUTES START
+                    "/services": "page-services.html",
+                    "/services/airport-transfer": "service-airport-transfer.html",
+                    "/services/hourly-rental": "service-hourly-rental.html",
+                    "/services/outstation": "service-outstation.html",
+                    "/services/sightseeing": "service-sightseeing.html",
+                    "/services/group-travel": "service-group-travel.html",
+                    "/fleet": "page-fleet.html",
+                    "/destinations": "page-destinations.html",
+                    "/destinations/srisailam": "destination-srisailam.html",
+                    "/destinations/yadadri": "destination-yadadri.html",
+                    "/destinations/warangal": "destination-warangal.html",
+                    "/destinations/vijayawada": "destination-vijayawada.html",
+                    "/destinations/hyderabad": "destination-hyderabad.html",
+                    "/destinations/ramoji": "destination-ramoji.html",
+                    "/about": "page-about.html",
+                    "/contact": "page-contact.html",
+                    "/faq": "page-faq.html",
+                    "/booking": "page-booking.html",
+                    // GENERATED INNER ROUTES END
+
 
                     '/':
                         'index.html',

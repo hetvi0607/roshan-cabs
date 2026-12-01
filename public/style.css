@@ -2769,3 +2769,23 @@ Write-Host "Footer styling added" -ForegroundColor Green
 '@ | Add-Content public/style.css -Encoding utf8
 
 Write-Host "Google Maps styling added" -ForegroundColor Green
+/* ROSHAN CABS - CLEAN SYMBOL FIX */
+
+.benefits-strip span:empty,
+.hero-feature span:empty {
+    display: none;
+}
+
+.benefits-strip div {
+    justify-content: center;
+    gap: 8px;
+}
+
+.card-link span:last-child:empty {
+    display: none;
+}
+
+.menu-toggle {
+    font-size: 13px;
+    font-weight: 750;
+}

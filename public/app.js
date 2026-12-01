@@ -1,4 +1,4 @@
-﻿
+
 // ==========================================
 // ROSHAN CABS — PREMIUM FRONTEND
 // ==========================================
@@ -412,7 +412,7 @@ function renderServices() {
 
                 <span>Explore service</span>
 
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true"></span>
 
             </button>
 
@@ -516,7 +516,7 @@ function renderDestinations() {
 
         button.innerHTML = `
             <span>Plan this trip</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true"></span>
         `;
 
         button.addEventListener('click', () => {
@@ -575,7 +575,7 @@ function renderFleet() {
 
                 <span>Request vehicle</span>
 
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true"></span>
 
             </button>
 

@@ -11,3 +11,5 @@ node_modules/
 # Unnecessary downloaded resources
 public/assets/hero_files/
 *.backup
+
+encoding-backups/

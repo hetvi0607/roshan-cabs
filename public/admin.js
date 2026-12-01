@@ -277,7 +277,7 @@ function createEnquiryCard(row) {
 
     const route = el(
         'p',
-        row.pickup + ' → ' + row.destination
+        row.pickup + '  ' + row.destination
     );
 
     // TRIP INFORMATION

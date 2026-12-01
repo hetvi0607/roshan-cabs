@@ -1,230 +1,215 @@
 ﻿
 // ==========================================
-// ROSHAN CABS - CUSTOMER WEBSITE
+// ROSHAN CABS — PREMIUM FRONTEND
 // ==========================================
 
-// ==========================================
-// SERVICES DATA
-// ==========================================
+'use strict';
 
-const services = [
-    [
-        'Airport transfer',
-        'Pickup and drop-off at Rajiv Gandhi International Airport.'
-    ],
-    [
-        'Hourly rental',
-        'Flexible local travel for meetings, errands and events.'
-    ],
-    [
-        'Outstation trip',
-        'One-way or return journeys beyond Hyderabad.'
-    ],
-    [
-        'Hyderabad sightseeing',
-        'Explore heritage landmarks and city attractions at your pace.'
-    ],
-    [
-        'Group travel',
-        'Spacious vehicles for families, teams and events.'
-    ]
-];
+const $ = selector => document.querySelector(selector);
+
+const form = $('#trip');
+
+const booking = $('#booking');
+
+const feedback = $('#feedback');
 
 // ==========================================
-// SERVICE SUBTITLES
+// SVG ICON LIBRARY
 // ==========================================
 
-const serviceSubtitles = [
-    'Arrive relaxed. Leave on time.',
-    'Your schedule. Your own cab.',
-    'Explore beyond city limits.',
-    'Discover the city at your pace.',
-    'Travel together in comfort.'
-];
+function icon(path) {
 
-// ==========================================
-// SERVICE ICONS
-// ==========================================
+    return `
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            ${path}
+        </svg>
+    `;
 
-const serviceIcons = [
+}
 
-    // AIRPORT TRANSFER
+const icons = {
 
-    `<svg viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
+    airport: icon(`
         <path d="M22 2 9 15"/>
         <path d="m22 2-7 20-6-7-7-6 20-7Z"/>
+    `),
 
-    </svg>`,
-
-    // HOURLY RENTAL
-
-    `<svg viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
+    hourly: icon(`
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 6v6l4 2"/>
+    `),
 
-    </svg>`,
-
-    // OUTSTATION TRIP
-
-    `<svg viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
+    outstation: icon(`
         <path d="M3 22 8 2h8l5 20"/>
-        <path d="M12 3v4"/>
-        <path d="M12 10v4"/>
-        <path d="M12 17v4"/>
+        <path d="M12 3v4M12 10v4M12 17v4"/>
+    `),
 
-    </svg>`,
-
-    // HYDERABAD SIGHTSEEING
-
-    `<svg viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
+    sightseeing: icon(`
         <path d="m3 9 9-6 9 6"/>
-        <path d="M3 10h18"/>
-        <path d="M2 21h20"/>
-        <path d="M6 10v8"/>
-        <path d="M12 10v8"/>
-        <path d="M18 10v8"/>
+        <path d="M3 10h18M2 21h20"/>
+        <path d="M6 10v8M12 10v8M18 10v8"/>
+    `),
 
-    </svg>`,
-
-    // GROUP TRAVEL
-
-    `<svg viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
+    group: icon(`
         <circle cx="9" cy="7" r="4"/>
         <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
         <path d="M17 3a4 4 0 0 1 0 8"/>
         <path d="M22 21v-3a7 7 0 0 0-4-6"/>
+    `)
 
-    </svg>`
+};
+
+// ==========================================
+// SERVICE DATA
+// ==========================================
+
+const services = [
+
+    {
+        title: 'Airport transfer',
+        label: 'Airport',
+        icon: icons.airport,
+        description:
+            'Convenient airport pickup and drop-off at RGIA Hyderabad.'
+    },
+
+    {
+        title: 'Hourly rental',
+        label: 'Hourly',
+        icon: icons.hourly,
+        description:
+            'Flexible local travel for meetings, shopping and everyday plans.'
+    },
+
+    {
+        title: 'Outstation trip',
+        label: 'Outstation',
+        icon: icons.outstation,
+        description:
+            'Plan one-way and return journeys beyond Hyderabad.'
+    },
+
+    {
+        title: 'Hyderabad sightseeing',
+        label: 'Sightseeing',
+        icon: icons.sightseeing,
+        description:
+            'Discover Hyderabad’s heritage and popular attractions.'
+    },
+
+    {
+        title: 'Group travel',
+        label: 'Group',
+        icon: icons.group,
+        description:
+            'Spacious travel options for families, friends and teams.'
+    }
 
 ];
 
 // ==========================================
-// POPULAR DESTINATIONS
+// DESTINATIONS
 // ==========================================
 
 const destinations = [
 
-    [
-        'Hyderabad heritage',
-        'Charminar Â· Golconda Fort Â· Hussain Sagar',
-        'Hyderabad sightseeing'
-    ],
+    {
+        title: 'Srisailam',
+        description: 'A peaceful pilgrimage and scenic escape.',
+        image: '/assets/srisailam.webp',
+        service: 'Outstation trip'
+    },
 
-    [
-        'Ramoji Film City',
-        'A full-day escape for family and friends',
-        'Hyderabad sightseeing'
-    ],
+    {
+        title: 'Yadagirigutta',
+        description: 'Plan a memorable temple getaway.',
+        image: '/assets/yadadri.webp',
+        service: 'Outstation trip'
+    },
 
-    [
-        'Srisailam',
-        'Plan a peaceful pilgrimage',
-        'Outstation trip'
-    ],
+    {
+        title: 'Warangal',
+        description: 'Discover historic architecture and culture.',
+        image: '/assets/warangal.webp',
+        service: 'Outstation trip'
+    },
 
-    [
-        'Tirupati',
-        'Temple journeys and family travel',
-        'Outstation trip'
-    ],
+    {
+        title: 'Vijayawada',
+        description: 'Comfortable intercity travel.',
+        image: '/assets/vijayawada.webp',
+        service: 'Outstation trip'
+    },
 
-    [
-        'Vijayawada',
-        'A comfortable intercity journey',
-        'Outstation trip'
-    ],
+    {
+        title: 'Hyderabad heritage',
+        description: 'Charminar, Golconda Fort and Hussain Sagar.',
+        image: '/assets/hyderabad.webp',
+        service: 'Hyderabad sightseeing'
+    },
 
-    [
-        'Yadagirigutta',
-        'A temple getaway from Hyderabad',
-        'Outstation trip'
-    ]
+    {
+        title: 'Ramoji Film City',
+        description: 'A memorable day out with family and friends.',
+        image: '/assets/ramoji.webp',
+        service: 'Hyderabad sightseeing'
+    }
 
 ];
 
 // ==========================================
-// DOM ELEMENTS
+// FLEET DATA
 // ==========================================
 
-const form = document.querySelector('#trip');
+const fleet = [
 
-const bookingSection =
-    document.querySelector('#booking');
+    {
+        title: 'Sedan',
+        value: 'Sedan',
+        description: 'Comfortable city and airport journeys.',
+        image: '/assets/sedan.webp'
+    },
 
-const feedback =
-    document.querySelector('#feedback');
+    {
+        title: 'MPV / SUV',
+        value: 'MPV / SUV',
+        description: 'Extra room for families and luggage.',
+        image: '/assets/suv.webp'
+    },
 
-const serviceContainer =
-    document.getElementById('serviceCards');
+    {
+        title: 'Tempo Traveller',
+        value: 'Tempo Traveller',
+        description: 'A convenient option for larger groups.',
+        image: '/assets/tempo.webp'
+    },
 
-const destinationContainer =
-    document.getElementById('destinationCards');
-
-// ==========================================
-// SCROLL TO BOOKING FORM
-// ==========================================
-
-function openBooking(service, destination = '') {
-
-    if (!form) return;
-
-    // SELECT SERVICE
-
-    form.elements.service.value = service;
-
-    // SELECT DESTINATION
-
-    if (destination) {
-
-        form.elements.destination.value =
-            destination;
-
+    {
+        title: 'Premium Group Van',
+        value: 'Premium group van',
+        description: 'Flexible travel for teams and group events.',
+        image: '/assets/van.webp'
     }
 
-    // RESPECT REDUCED MOTION PREFERENCE
+];
 
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
+// ==========================================
+// SCROLL AND MOTION
+// ==========================================
 
-    // SCROLL TO FORM
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
 
-    bookingSection?.scrollIntoView({
+function scrollToBooking() {
+
+    booking?.scrollIntoView({
 
         behavior: reducedMotion ? 'auto' : 'smooth',
 
@@ -232,261 +217,564 @@ function openBooking(service, destination = '') {
 
     });
 
-    // FOCUS PICKUP INPUT
+}
 
-    form.elements.pickup.focus({
+// ==========================================
+// BOOKING TAB SELECTION
+// ==========================================
 
+function selectService(service) {
+
+    if (!form) return;
+
+    const selected = services.find(
+        item => item.title === service
+    );
+
+    if (!selected) return;
+
+    form.elements.service.value = service;
+
+    document.querySelectorAll('.booking-tab')
+        .forEach(button => {
+
+            const active =
+                button.dataset.service === service;
+
+            button.classList.toggle('active', active);
+
+            button.setAttribute(
+                'aria-pressed',
+                String(active)
+            );
+
+        });
+
+    const airportOptions = $('#airportOptions');
+
+    if (airportOptions) {
+
+        airportOptions.hidden =
+            service !== 'Airport transfer';
+
+    }
+
+}
+
+function openBooking(service, destination = '') {
+
+    selectService(service);
+
+    if (destination && form) {
+
+        form.elements.destination.value =
+            destination;
+
+    }
+
+    scrollToBooking();
+
+    form?.elements.pickup.focus({
         preventScroll: true
+    });
+
+}
+
+// ==========================================
+// GENERATE BOOKING TABS
+// ==========================================
+
+function renderBookingTabs() {
+
+    const container = $('#bookingTabs');
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    services.forEach(service => {
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+
+        button.className = 'booking-tab';
+
+        button.dataset.service = service.title;
+
+        button.setAttribute(
+            'aria-label',
+            service.title
+        );
+
+        button.innerHTML = `
+            ${service.icon}
+            <span></span>
+        `;
+
+        button.querySelector('span')
+            .textContent = service.label;
+
+        button.addEventListener('click', () => {
+
+            selectService(service.title);
+
+        });
+
+        container.append(button);
+
+    });
+
+    selectService('Airport transfer');
+
+}
+
+// ==========================================
+// AIRPORT PICKUP AND DROP
+// ==========================================
+
+function initializeAirportOptions() {
+
+    if (!form) return;
+
+    const airport =
+        'Rajiv Gandhi International Airport, Hyderabad';
+
+    document.querySelectorAll(
+        '[name="airportDirection"]'
+    ).forEach(radio => {
+
+        radio.addEventListener('change', () => {
+
+            if (
+                form.elements.service.value !==
+                'Airport transfer'
+            ) return;
+
+            const pickup = form.elements.pickup;
+
+            const destination =
+                form.elements.destination;
+
+            if (radio.value === 'pickup') {
+
+                if (destination.value === airport) {
+                    destination.value = '';
+                }
+
+                pickup.value = airport;
+
+            } else {
+
+                if (pickup.value === airport) {
+                    pickup.value = '';
+                }
+
+                destination.value = airport;
+
+            }
+
+        });
 
     });
 
 }
 
 // ==========================================
-// PREMIUM BENTO GRID SERVICE CARDS
+// CREATE SERVICE CARDS
 // ==========================================
 
 function renderServices() {
 
-    if (!serviceContainer) return;
+    const container = $('#serviceCards');
 
-    serviceContainer.replaceChildren();
+    if (!container) return;
 
-    // ENABLE NEW BENTO GRID LAYOUT
+    container.replaceChildren();
 
-    serviceContainer.classList.remove('cards');
+    services.forEach(service => {
 
-    serviceContainer.classList.add('service-grid');
+        const article = document.createElement('article');
 
-    services.forEach(([title, description], index) => {
-
-        // CREATE SERVICE CARD
-
-        const article =
-            document.createElement('article');
-
-        article.className =
-            `premium-service service-${index + 1}`;
-
-        // SERVICE CARD STRUCTURE
+        article.className = 'service-card';
 
         article.innerHTML = `
 
-            <div class="service-top">
-
-                <div class="service-icon">
-
-                    ${serviceIcons[index]}
-
-                </div>
-
-                <span class="service-number">
-
-                    ${String(index + 1).padStart(2, '0')}
-
-                </span>
-
+            <div class="service-icon">
+                ${service.icon}
             </div>
 
-            <div class="service-content">
+            <h3></h3>
 
-                <span class="service-subtitle"></span>
+            <p></p>
 
-                <h3></h3>
-
-                <p></p>
-
-            </div>
-
-            <button
-                class="service-link"
-                type="button"
-            >
+            <button class="card-link" type="button">
 
                 <span>Explore service</span>
 
-                <span class="service-arrow">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-
-                        <path d="M7 17 17 7"/>
-                        <path d="M7 7h10v10"/>
-
-                    </svg>
-
-                </span>
+                <span aria-hidden="true">↗</span>
 
             </button>
 
         `;
 
-        // INSERT SERVICE TITLE
-
         article.querySelector('h3')
-            .textContent = title;
-
-        // INSERT SERVICE DESCRIPTION
+            .textContent = service.title;
 
         article.querySelector('p')
-            .textContent = description;
+            .textContent = service.description;
 
-        // INSERT SERVICE SUBTITLE
+        article.querySelector('button')
+            .addEventListener('click', () => {
 
-        article.querySelector('.service-subtitle')
-            .textContent = serviceSubtitles[index];
+                openBooking(service.title);
 
-        // CONFIGURE ENQUIRY BUTTON
+            });
 
-        const button =
-            article.querySelector('.service-link');
-
-        button.setAttribute(
-
-            'aria-label',
-
-            `Enquire about ${title}`
-
-        );
-
-        button.addEventListener('click', () => {
-
-            openBooking(title);
-
-        });
-
-        // ADD SERVICE CARD
-
-        serviceContainer.append(article);
+        container.append(article);
 
     });
 
 }
 
 // ==========================================
-// DESTINATION CARD GENERATOR
+// IMAGE FALLBACK
 // ==========================================
 
-function createDestinationCard(
-    title,
-    description,
-    service,
-    index
-) {
+function setImageFallback(image, fallback = '') {
 
-    const article =
-        document.createElement('article');
+    if (!image) return;
 
-    // DESTINATION NUMBER
+    const onError = () => {
 
-    const number =
-        document.createElement('span');
+        image.removeEventListener('error', onError);
 
-    number.className = 'number';
+        if (fallback) {
 
-    number.textContent =
-        String(index + 1).padStart(2, '0') + ' /';
+            image.src = fallback;
 
-    // DESTINATION TITLE
+        } else {
 
-    const heading =
-        document.createElement('h3');
+            image.hidden = true;
 
-    heading.textContent = title;
+        }
 
-    // DESTINATION DESCRIPTION
+    };
 
-    const paragraph =
-        document.createElement('p');
+    image.addEventListener('error', onError);
 
-    paragraph.textContent = description;
+    if (image.complete && image.naturalWidth === 0) {
 
-    // ENQUIRY BUTTON
+        onError();
 
-    const button =
-        document.createElement('button');
-
-    button.className = 'textbutton';
-
-    button.type = 'button';
-
-    button.textContent = 'Enquire â†—';
-
-    button.setAttribute(
-
-        'aria-label',
-
-        `Enquire about ${title}`
-
-    );
-
-    button.addEventListener('click', () => {
-
-        openBooking(service, title);
-
-    });
-
-    // COMBINE ELEMENTS
-
-    article.append(
-
-        number,
-
-        heading,
-
-        paragraph,
-
-        button
-
-    );
-
-    return article;
+    }
 
 }
 
 // ==========================================
-// DISPLAY DESTINATION CARDS
+// GENERATE DESTINATION CARDS
 // ==========================================
 
 function renderDestinations() {
 
-    if (!destinationContainer) return;
+    const container = $('#destinationCards');
 
-    destinationContainer.replaceChildren();
+    if (!container) return;
 
-    destinations.forEach(
+    container.replaceChildren();
 
-        ([title, description, service], index) => {
+    destinations.forEach(destination => {
 
-            const card = createDestinationCard(
+        const article = document.createElement('article');
 
-                title,
+        article.className = 'destination-card';
 
-                description,
+        const image = document.createElement('img');
 
-                service,
+        image.loading = 'lazy';
 
-                index
+        image.alt = destination.title;
 
+        image.src = destination.image;
+
+        setImageFallback(image);
+
+        const title = document.createElement('h3');
+
+        title.textContent = destination.title;
+
+        const description = document.createElement('p');
+
+        description.textContent =
+            destination.description;
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+
+        button.className = 'card-link';
+
+        button.innerHTML = `
+            <span>Plan this trip</span>
+            <span aria-hidden="true">↗</span>
+        `;
+
+        button.addEventListener('click', () => {
+
+            openBooking(
+                destination.service,
+                destination.title
             );
 
-            destinationContainer.append(card);
+        });
 
-        }
+        article.append(
+            image,
+            title,
+            description,
+            button
+        );
 
-    );
+        container.append(article);
+
+    });
 
 }
 
 // ==========================================
-// INDIAN DATE VALIDATION
+// GENERATE FLEET CARDS
+// ==========================================
+
+function renderFleet() {
+
+    const container = $('#fleetCards');
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    fleet.forEach(vehicle => {
+
+        const article = document.createElement('article');
+
+        article.className = 'fleet-card';
+
+        article.innerHTML = `
+
+            <div class="fleet-visual">
+
+                <img loading="lazy" alt="">
+
+            </div>
+
+            <h3></h3>
+
+            <p></p>
+
+            <button type="button" class="card-link">
+
+                <span>Request vehicle</span>
+
+                <span aria-hidden="true">↗</span>
+
+            </button>
+
+        `;
+
+        const image = article.querySelector('img');
+
+        image.src = vehicle.image;
+
+        image.alt =
+            vehicle.title + ' illustration';
+
+        setImageFallback(
+            image,
+            '/car.svg'
+        );
+
+        article.querySelector('h3')
+            .textContent = vehicle.title;
+
+        article.querySelector('p')
+            .textContent = vehicle.description;
+
+        article.querySelector('button')
+            .addEventListener('click', () => {
+
+                if (form) {
+
+                    form.elements.vehicle.value =
+                        vehicle.value;
+
+                }
+
+                scrollToBooking();
+
+            });
+
+        container.append(article);
+
+    });
+
+}
+
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
+
+function initializeNavigation() {
+
+    const menu = $('#menuToggle');
+
+    const nav = $('#navigation');
+
+    if (!menu || !nav) return;
+
+    function closeMenu() {
+
+        nav.classList.remove('open');
+
+        menu.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+    }
+
+    menu.addEventListener('click', () => {
+
+        const open = nav.classList.toggle('open');
+
+        menu.setAttribute(
+            'aria-expanded',
+            String(open)
+        );
+
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', closeMenu);
+
+    });
+
+    document.addEventListener('keydown', event => {
+
+        if (event.key === 'Escape') {
+
+            closeMenu();
+
+        }
+
+    });
+
+}
+
+// ==========================================
+// SCROLL REVEAL ANIMATIONS
+// ==========================================
+
+function initializeAnimations() {
+
+    if (
+        reducedMotion ||
+        !('IntersectionObserver' in window)
+    ) return;
+
+    document.body.classList.add('motion-ready');
+
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+    document.querySelectorAll('.reveal')
+        .forEach(section => {
+
+            observer.observe(section);
+
+        });
+
+}
+
+// ==========================================
+// HERO AND LOGO
+// ==========================================
+
+function initializeImages() {
+
+    const heroImage = $('[data-hero-image]');
+
+    setImageFallback(heroImage, '/car.svg');
+
+    const logo = $('.brand-logo');
+
+    const brandName = $('.brand-name');
+
+    if (logo && brandName) {
+
+        function showLogo() {
+
+            if (logo.naturalWidth > 0) {
+
+                brandName.hidden = true;
+
+            }
+
+        }
+
+        function showTextBrand() {
+
+            logo.hidden = true;
+
+            brandName.hidden = false;
+
+        }
+
+        logo.addEventListener('load', showLogo);
+
+        logo.addEventListener('error', showTextBrand);
+
+        if (logo.complete) {
+
+            if (logo.naturalWidth > 0) {
+
+                showLogo();
+
+            } else {
+
+                showTextBrand();
+
+            }
+
+        }
+
+    }
+
+}
+
+// ==========================================
+// CURRENT INDIA DATE
 // ==========================================
 
 function setMinimumDate() {
@@ -498,98 +786,102 @@ function setMinimumDate() {
         'en-GB',
 
         {
-
             timeZone: 'Asia/Kolkata',
-
             year: 'numeric',
-
             month: '2-digit',
-
             day: '2-digit'
-
         }
 
     ).formatToParts(new Date());
 
-    const dateParts = Object.fromEntries(
+    const values = Object.fromEntries(
 
         parts.map(part => [
-
             part.type,
-
             part.value
-
         ])
 
     );
 
     form.elements.date.min =
 
-        `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+        `${values.year}-${values.month}-${values.day}`;
 
 }
 
 // ==========================================
-// DISABLE UNAVAILABLE CONTACT BUTTONS
+// CONTACT BUTTONS
 // ==========================================
 
-function disableContactLink(link) {
+function disableContact(link) {
 
     link.removeAttribute('href');
 
-    link.setAttribute(
+    link.setAttribute('aria-disabled', 'true');
 
-        'aria-disabled',
-
-        'true'
-
-    );
-
-    link.title =
-        'Contact number not configured';
+    link.title = 'Contact number not configured';
 
     link.onclick = event => {
 
         event.preventDefault();
 
-        bookingSection?.scrollIntoView({
-
-            behavior: 'smooth',
-
-            block: 'start'
-
-        });
+        scrollToBooking();
 
     };
 
 }
 
+function configureContact(selector, url, title, external) {
+
+    document.querySelectorAll(selector)
+        .forEach(link => {
+
+            if (!url) {
+
+                disableContact(link);
+
+                return;
+
+            }
+
+            link.href = url;
+
+            link.title = title;
+
+            link.removeAttribute('aria-disabled');
+
+            link.onclick = null;
+
+            if (external) {
+
+                link.target = '_blank';
+
+                link.rel = 'noopener noreferrer';
+
+            }
+
+        });
+
+}
+
 // ==========================================
-// LOAD BUSINESS CONFIGURATION
+// LOAD LIVE BACKEND CONFIGURATION
 // ==========================================
 
 async function loadBusinessConfig() {
 
     try {
 
-        const response = await fetch(
+        const response = await fetch('/api/config', {
 
-            '/api/config',
+            cache: 'no-store'
 
-            {
-
-                cache: 'no-store'
-
-            }
-
-        );
+        });
 
         if (!response.ok) {
 
             throw new Error(
-
-                'Unable to load business configuration'
-
+                'Configuration unavailable'
             );
 
         }
@@ -600,24 +892,13 @@ async function loadBusinessConfig() {
 
             config.brand || 'Roshan Cabs';
 
-        const phone = String(
+        const phone = String(config.phone || '')
+            .trim();
 
-            config.phone || ''
-
-        ).trim();
-
-        const whatsapp = String(
-
-            config.whatsapp || ''
-
-        ).replace(/\D/g, '');
-
-        // ==================================
-        // UPDATE WEBSITE BRANDING
-        // ==================================
+        const whatsapp = String(config.whatsapp || '')
+            .replace(/\D/g, '');
 
         document.querySelectorAll('[data-brand]')
-
             .forEach(element => {
 
                 element.textContent = brand;
@@ -625,153 +906,74 @@ async function loadBusinessConfig() {
             });
 
         document.title =
+            `${brand} | Ride Smarter Across Hyderabad`;
 
-            `${brand} | Hyderabad cab services`;
+        const validPhone =
+            /^\+?[0-9]{8,15}$/.test(phone);
 
-        // ==================================
-        // CALL BUTTON CONFIGURATION
-        // ==================================
+        const validWhatsApp =
+            /^[1-9][0-9]{7,14}$/.test(whatsapp);
 
-        document.querySelectorAll('[data-call]')
+        configureContact(
 
-            .forEach(link => {
+            '[data-call]',
 
-                if (!phone) {
+            validPhone ? `tel:${phone}` : '',
 
-                    disableContactLink(link);
+            `Call ${brand}`,
 
-                    return;
+            false
 
-                }
+        );
 
-                link.href = `tel:${phone}`;
+        const message = encodeURIComponent(
 
-                link.title = `Call ${brand}`;
+            `Hello ${brand}! I would like to enquire about a cab booking.`
 
-                link.removeAttribute(
+        );
 
-                    'aria-disabled'
+        configureContact(
 
-                );
+            '[data-wa]',
 
-                link.onclick = null;
+            validWhatsApp
 
-            });
+                ? `https://wa.me/${whatsapp}?text=${message}`
 
-        // ==================================
-        // WHATSAPP MESSAGE
-        // ==================================
+                : '',
 
-        const message =
+            `Chat with ${brand}`,
 
-            `Hello ${brand}! I would like to enquire about a cab booking. Please share the available options and pricing.`;
+            true
 
-        const whatsappURL =
+        );
 
-            `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-
-        // ==================================
-        // CONFIGURE ALL WHATSAPP BUTTONS
-        // ==================================
-
-        document.querySelectorAll('[data-wa]')
-
-            .forEach(link => {
-
-                if (!whatsapp) {
-
-                    disableContactLink(link);
-
-                    return;
-
-                }
-
-                link.href = whatsappURL;
-
-                link.target = '_blank';
-
-                link.rel = 'noopener noreferrer';
-
-                link.title = `Chat with ${brand}`;
-
-                link.removeAttribute(
-
-                    'aria-disabled'
-
-                );
-
-                link.onclick = null;
-
-            });
-
-        // ==================================
-        // FLOATING WHATSAPP BUTTON
-        // ==================================
-
-        const floatingButton =
-
-            document.querySelector(
-
-                '.whatsapp-float'
-
-            );
-
-        const tooltip =
-
-            document.querySelector(
-
-                '.whatsapp-tooltip'
-
-            );
-
-        if (floatingButton) {
-
-            floatingButton.setAttribute(
-
-                'aria-label',
-
-                `Chat with ${brand} on WhatsApp`
-
-            );
-
-        }
+        const tooltip = $('.whatsapp-tooltip');
 
         if (tooltip) {
 
             tooltip.textContent =
-
                 `Chat with ${brand}`;
 
         }
 
-        console.log(
-
-            `${brand} configuration loaded successfully.`
-
-        );
-
     } catch (error) {
 
         console.error(
-
-            'Business configuration error:',
-
+            'Configuration error:',
             error.message
-
         );
 
         document.querySelectorAll(
-
             '[data-call], [data-wa]'
-
-        ).forEach(disableContactLink); configureStaticContacts(); configureStaticContacts();
+        ).forEach(disableContact);
 
     }
 
 }
 
 // ==========================================
-// TRIP ENQUIRY FORM
+// CUSTOMER ENQUIRY SUBMISSION
 // ==========================================
 
 function initializeBookingForm() {
@@ -788,53 +990,32 @@ function initializeBookingForm() {
 
         );
 
-        // PREVENT REPEATED SUBMISSION
-
         if (!button || button.disabled) return;
-
-        // VALIDATE FORM
 
         setMinimumDate();
 
         if (!form.reportValidity()) return;
 
-        // STORE ORIGINAL BUTTON TEXT
-
-        const originalButtonText =
-
-            button.textContent;
-
-        // SHOW LOADING STATE
+        const originalText = button.textContent;
 
         button.disabled = true;
 
-        button.textContent =
+        button.textContent = 'Sending enquiry...';
 
-            'Sending enquiry...';
-
-        feedback.classList.remove(
-
-            'feedback-success',
-
-            'feedback-error'
-
-        );
+        feedback.className = '';
 
         feedback.textContent =
-
-            'Sending your enquiry...';
+            'Sending your trip details...';
 
         try {
 
-            // COLLECT FORM DETAILS
-
-            const formData = Object.fromEntries(
+            const data = Object.fromEntries(
 
                 new FormData(form)
 
             );
 
-            // SEND REQUEST TO BACKEND
+            delete data.airportDirection;
 
             const response = await fetch(
 
@@ -847,84 +1028,53 @@ function initializeBookingForm() {
                     headers: {
 
                         'Content-Type':
-
                             'application/json'
 
                     },
 
-                    body: JSON.stringify(formData)
+                    body: JSON.stringify(data)
 
                 }
 
             );
 
-            // READ SERVER RESPONSE
-
-            const data = await response.json()
+            const result = await response.json()
 
                 .catch(() => ({}));
 
-            // CHECK RESPONSE
-
-            if (!response.ok) {
+            if (!response.ok || !result.id) {
 
                 throw new Error(
 
-                    data.error ||
+                    result.error ||
 
-                    'Unable to submit enquiry.'
+                    'Unable to submit enquiry. Please try again.'
 
                 );
 
             }
 
-            // VERIFY ENQUIRY REFERENCE
+            const reference = String(result.id)
 
-            if (!data.id) {
-
-                throw new Error(
-
-                    'Unable to retrieve enquiry reference.'
-
-                );
-
-            }
-
-            // FORMAT REFERENCE NUMBER
-
-            const reference = String(data.id)
-
-                .slice(0, 8)
+                .slice(0,8)
 
                 .toUpperCase();
 
-            // DISPLAY SUCCESS MESSAGE
-
-            feedback.classList.add(
-
-                'feedback-success'
-
-            );
+            feedback.className = 'feedback-success';
 
             feedback.textContent =
 
-                `Enquiry received! Reference: ${reference}. Our team will contact you shortly.`;
-
-            // RESET BOOKING FORM
+                `Enquiry received! Reference: ${reference}. Our team will contact you regarding availability and pricing.`;
 
             form.reset();
+
+            selectService('Airport transfer');
 
             setMinimumDate();
 
         } catch (error) {
 
-            // DISPLAY ERROR MESSAGE
-
-            feedback.classList.add(
-
-                'feedback-error'
-
-            );
+            feedback.className = 'feedback-error';
 
             feedback.textContent =
 
@@ -934,13 +1084,9 @@ function initializeBookingForm() {
 
         } finally {
 
-            // RESTORE SUBMIT BUTTON
-
             button.disabled = false;
 
-            button.textContent =
-
-                originalButtonText;
+            button.textContent = originalText;
 
         }
 
@@ -949,42 +1095,47 @@ function initializeBookingForm() {
 }
 
 // ==========================================
-// INITIALIZE COMPLETE WEBSITE
+// INITIALIZE WEBSITE
 // ==========================================
 
 function initializeWebsite() {
 
-    // DISPLAY PREMIUM SERVICES
+    renderBookingTabs();
 
     renderServices();
 
-    // DISPLAY DESTINATIONS
-
     renderDestinations();
 
-    // SET MINIMUM BOOKING DATE
+    renderFleet();
+
+    initializeAirportOptions();
+
+    initializeNavigation();
+
+    initializeImages();
+
+    initializeAnimations();
 
     setMinimumDate();
 
-    // LOAD BRAND AND CONTACT DETAILS
-
     loadBusinessConfig();
-
-    // INITIALIZE BOOKING FORM
 
     initializeBookingForm();
 
+    const year = $('#year');
+
+    if (year) {
+
+        year.textContent =
+            new Date().getFullYear();
+
+    }
+
     console.log(
-
-        'Roshan Cabs website initialized successfully.'
-
+        'Roshan Cabs website initialized.'
     );
 
 }
-
-// ==========================================
-// START WEBSITE
-// ==========================================
 
 if (document.readyState === 'loading') {
 
@@ -1003,61 +1154,302 @@ if (document.readyState === 'loading') {
 }
 
 // ==========================================
-// END OF ROSHAN CABS CUSTOMER JAVASCRIPT
+// PREMIUM TWO-STEP BOOKING FORM
 // ==========================================
 
-// NETLIFY CONTACT CONFIGURATION
-function configureStaticContacts() {
-    const phone = "+919876543210";
-    const whatsapp = "919876543210";
+function initializeTwoStepBooking() {
 
-    const message = encodeURIComponent(
-        "Hello Roshan Cabs! I would like to book a cab."
+    const tripForm = document.querySelector('#trip');
+
+    const bookingPanel =
+        document.querySelector('#booking');
+
+    if (!tripForm || !bookingPanel) return;
+
+    if (tripForm.dataset.twoStep === 'true') return;
+
+    const fields = tripForm.querySelector('.fields');
+
+    const submitButton = tripForm.querySelector(
+        'button[type="submit"]'
     );
 
-    document.querySelectorAll("[data-wa]").forEach(link => {
-        link.href = `https://wa.me/${whatsapp}?text=${message}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.removeAttribute("aria-disabled");
-        link.title = "Chat with Roshan Cabs";
-        link.onclick = null;
-    });
+    const consent = tripForm.querySelector('.consent');
 
-    document.querySelectorAll("[data-call]").forEach(link => {
-        link.href = `tel:${phone}`;
-        link.removeAttribute("aria-disabled");
-        link.title = "Call Roshan Cabs";
-        link.onclick = null;
-    });
-}
+    if (!fields || !submitButton || !consent) return;
 
+    tripForm.dataset.twoStep = 'true';
 
+    // UPDATE BOOKING HEADING
 
-// NETLIFY CONTACT CONFIGURATION
-function configureStaticContacts() {
-    const phone = "+919876543210";
-    const whatsapp = "919876543210";
-
-    const message = encodeURIComponent(
-        "Hello Roshan Cabs! I would like to book a cab."
+    const heading = bookingPanel.querySelector(
+        '.booking-heading h2'
     );
 
-    document.querySelectorAll("[data-wa]").forEach(link => {
-        link.href = `https://wa.me/${whatsapp}?text=${message}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.removeAttribute("aria-disabled");
-        link.title = "Chat with Roshan Cabs";
-        link.onclick = null;
+    if (heading) {
+        heading.textContent = 'Where are you heading?';
+    }
+
+    const description = bookingPanel.querySelector(
+        '.booking-heading p'
+    );
+
+    if (description) {
+        description.textContent =
+            'Plan your journey with Roshan Cabs.';
+    }
+
+    // CREATE PROGRESS INDICATOR
+
+    const progress = document.createElement('div');
+
+    progress.className = 'booking-progress';
+
+    progress.innerHTML = `
+        <span class="active" data-step-label="1">
+            01 - Trip details
+        </span>
+
+        <div class="booking-progress-line"></div>
+
+        <span data-step-label="2">
+            02 - Your details
+        </span>
+    `;
+
+    tripForm.prepend(progress);
+
+    // CREATE STEP CONTAINERS
+
+    const stepOne = document.createElement('div');
+
+    stepOne.className = 'booking-step';
+
+    const stepTwo = document.createElement('div');
+
+    stepTwo.className = 'booking-step';
+
+    stepTwo.hidden = true;
+
+    const tripFields = document.createElement('div');
+
+    tripFields.className = 'fields';
+
+    const customerFields = document.createElement('div');
+
+    customerFields.className = 'fields';
+
+    // ORGANISE EXISTING FORM FIELDS
+
+    const personalFields = [
+        'name',
+        'phone',
+        'email',
+        'notes'
+    ];
+
+    Array.from(fields.children).forEach(label => {
+
+        const input = label.querySelector(
+            'input, select, textarea'
+        );
+
+        if (!input) return;
+
+        if (personalFields.includes(input.name)) {
+
+            customerFields.append(label);
+
+        } else {
+
+            tripFields.append(label);
+
+        }
+
     });
 
-    document.querySelectorAll("[data-call]").forEach(link => {
-        link.href = `tel:${phone}`;
-        link.removeAttribute("aria-disabled");
-        link.title = "Call Roshan Cabs";
-        link.onclick = null;
+    // MOVE AIRPORT OPTIONS
+
+    const airportOptions =
+        document.querySelector('#airportOptions');
+
+    if (airportOptions) {
+
+        stepOne.append(airportOptions);
+
+    }
+
+    stepOne.append(tripFields);
+
+    // CONTINUE BUTTON
+
+    const nextButton = document.createElement('button');
+
+    nextButton.type = 'button';
+
+    nextButton.className = 'button full';
+
+    nextButton.textContent = 'Continue to booking \u2192';
+
+    stepOne.append(nextButton);
+
+    // BACK BUTTON
+
+    const backButton = document.createElement('button');
+
+    backButton.type = 'button';
+
+    backButton.className = 'booking-back';
+
+    backButton.textContent = '\u2190 Back to trip details';
+
+    stepTwo.append(
+        backButton,
+        customerFields,
+        consent,
+        submitButton
+    );
+
+    fields.replaceWith(stepOne, stepTwo);
+
+    // CHANGE ACTIVE STEP
+
+    function showStep(step, scroll = true) {
+
+        stepOne.hidden = step !== 1;
+
+        stepTwo.hidden = step !== 2;
+
+        progress.querySelectorAll('[data-step-label]')
+            .forEach(label => {
+
+                label.classList.toggle(
+                    'active',
+                    Number(label.dataset.stepLabel) === step
+                );
+
+            });
+
+        progress.querySelector('.booking-progress-line')
+            .classList.toggle('active', step === 2);
+
+        if (scroll) {
+
+            bookingPanel.scrollIntoView({
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+        }
+
+    }
+
+    // VALIDATE FIRST STEP
+
+    nextButton.addEventListener('click', () => {
+
+        if (typeof setMinimumDate === 'function') {
+            setMinimumDate();
+        }
+
+        const inputs = stepOne.querySelectorAll(
+            'input, select, textarea'
+        );
+
+        for (const input of inputs) {
+
+            if (!input.reportValidity()) {
+
+                return;
+
+            }
+
+        }
+
+        showStep(2);
+
     });
+
+    // BACK TO FIRST STEP
+
+    backButton.addEventListener('click', () => {
+
+        showStep(1);
+
+    });
+
+    // REVEAL INVALID FIELDS IN HIDDEN STEPS
+
+    tripForm.addEventListener('invalid', event => {
+
+        if (stepOne.contains(event.target)) {
+
+            showStep(1, false);
+
+        } else if (stepTwo.contains(event.target)) {
+
+            showStep(2, false);
+
+        }
+
+    }, true);
+
+    // PREVENT EARLY SUBMISSION
+
+    tripForm.addEventListener('keydown', event => {
+
+        if (
+            event.key === 'Enter' &&
+            !stepOne.hidden &&
+            event.target.tagName === 'INPUT'
+        ) {
+
+            event.preventDefault();
+
+            nextButton.click();
+
+        }
+
+    });
+
+    // RETURN TO STEP ONE AFTER SUCCESSFUL RESET
+
+    tripForm.addEventListener('reset', () => {
+
+        showStep(1, false);
+
+    });
+
+    // RETURN TO TRIP DETAILS WHEN SELECTING A SERVICE
+
+    document.querySelectorAll(
+        '.booking-tab, .service-card button, ' +
+        '.destination-card button, .fleet-card button'
+    ).forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            showStep(1, false);
+
+        });
+
+    });
+
+    showStep(1, false);
+
 }
 
+if (document.readyState === 'loading') {
 
+    document.addEventListener(
+        'DOMContentLoaded',
+        initializeTwoStepBooking
+    );
+
+} else {
+
+    initializeTwoStepBooking();
+
+}

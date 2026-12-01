@@ -1,4 +1,4 @@
-
+﻿
 // ==========================================
 // ROSHAN CABS - BACKEND SERVER
 // ==========================================
@@ -913,7 +913,40 @@ function createApp(options = {}) {
                 // STATIC WEBSITE FILES
                 // ==========================
 
-                const files = {
+                const assetMatch = p.match(/^\/assets\/([a-zA-Z0-9_-]+\.(?:png|jpg|jpeg|webp|svg))$/);
+
+if (m === 'GET' && assetMatch) {
+
+    const assetPath = path.join(
+        __dirname,
+        'public',
+        'assets',
+        assetMatch[1]
+    );
+
+    if (!fs.existsSync(assetPath)) {
+        return send(res, 404, { error: 'Asset not found' });
+    }
+
+    const assetTypes = {
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.webp': 'image/webp',
+        '.svg': 'image/svg+xml'
+    };
+
+    const assetContent = fs.readFileSync(assetPath);
+
+    res.writeHead(200, {
+        'Content-Type': assetTypes[path.extname(assetPath)],
+        'Cache-Control': 'public, max-age=3600'
+    });
+
+    return res.end(assetContent);
+}
+
+const files = {
 
                     '/':
                         'index.html',
@@ -1129,3 +1162,4 @@ module.exports = {
 };
 
 // END OF ROSHAN CABS BACKEND SERVER
+

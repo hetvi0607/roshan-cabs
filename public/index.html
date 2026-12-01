@@ -1,395 +1,325 @@
-
-<!doctype html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Request airport transfers, hourly rentals, outstation cabs and Hyderabad sightseeing trips.">
+    <meta name="description"
+          content="Roshan Cabs - Airport transfers, hourly rentals, outstation trips, Hyderabad sightseeing and group travel.">
 
-    <title>Roshan Cabs | Hyderabad cab services</title>
+    <meta name="theme-color" content="#0C5B3F">
+
+    <title>Roshan Cabs | Ride Smarter Across Hyderabad</title>
 
     <link rel="stylesheet" href="/style.css">
     <script defer src="/app.js"></script>
-
-    <style>
-        /* Floating WhatsApp Button */
-
-        .whatsapp-float {
-            position: fixed;
-            right: 25px;
-            bottom: 30px;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
-            color: #ffffff !important;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            z-index: 9999;
-            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.35);
-            transition: transform 0.3s ease,
-                        background 0.3s ease,
-                        box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-
-        .whatsapp-float svg {
-            width: 30px;
-            height: 30px;
-            fill: #ffffff;
-        }
-
-        .whatsapp-float:hover,
-        .whatsapp-float:focus-visible {
-            background: #128C7E;
-            transform: translateY(-5px) scale(1.08);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
-        }
-
-        /* WhatsApp Tooltip */
-
-        .whatsapp-tooltip {
-            position: absolute;
-            right: 75px;
-            top: 50%;
-            transform: translateY(-50%) translateX(10px);
-            background: #142b2b;
-            color: #ffffff;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: all 0.3s ease;
-        }
-
-        .whatsapp-tooltip::after {
-            content: "";
-            position: absolute;
-            right: -6px;
-            top: 50%;
-            width: 12px;
-            height: 12px;
-            background: #142b2b;
-            transform: translateY(-50%) rotate(45deg);
-        }
-
-        .whatsapp-float:hover .whatsapp-tooltip,
-        .whatsapp-float:focus-visible .whatsapp-tooltip {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(-50%) translateX(0);
-        }
-
-        /* Pulse Animation */
-
-        .whatsapp-float::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border: 2px solid #25D366;
-            border-radius: 50%;
-            animation: whatsappPulse 2s infinite;
-            pointer-events: none;
-        }
-
-        @keyframes whatsappPulse {
-            0% {
-                transform: scale(1);
-                opacity: 0.7;
-            }
-
-            100% {
-                transform: scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        /* Mobile Responsiveness */
-
-        @media (max-width: 768px) {
-            .whatsapp-float {
-                width: 52px;
-                height: 52px;
-                right: 16px;
-                bottom: 90px;
-            }
-
-            .whatsapp-float svg {
-                width: 26px;
-                height: 26px;
-            }
-
-            .whatsapp-tooltip {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .whatsapp-float::before {
-                animation: none;
-            }
-
-            .whatsapp-float,
-            .whatsapp-tooltip {
-                transition: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<!-- ================= HEADER ================= -->
 
-    <header>
-        <a class="logo" href="#home">
-            <span class="mark">↗</span>
-            <span data-brand>Roshan Cabs</span>
-            <small>HYDERABAD</small>
+<header class="site-header">
+
+    <a class="brand" href="#home">
+
+        <img src="/assets/logo.png?v=1796051406"
+             alt="Roshan Cabs"
+             class="brand-logo"
+             data-optional-image>
+
+        <span class="brand-name" data-brand>
+            Roshan Cabs
+        </span>
+
+    </a>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Book a Ride</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#process">How It Works</a>
+        <a href="#faq">Help</a>
+    </nav>
+
+    <div class="header-actions">
+
+        <a class="outline-btn" data-call>
+            Call Now
         </a>
 
-        <nav>
-            <a href="#services">Services</a>
-            <a href="#fleet">Fleet</a>
-            <a href="#destinations">Destinations</a>
-        </nav>
-
-        <a class="button dark" href="#booking">
-            Plan a trip
+        <a href="#booking" class="button">
+            Book a Cab â†—
         </a>
-    </header>
 
-    <main id="home">
+    </div>
 
-        <!-- HERO SECTION -->
+    <button id="menuToggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="navigation"
+            aria-expanded="false">
+        â˜°
+    </button>
 
-        <section class="hero">
+</header>
 
-            <div class="hero-copy">
+<main id="home">
 
-                <span class="eyebrow">
-                    YOUR CITY. YOUR JOURNEY.
-                </span>
+<!-- ================= HERO ================= -->
 
-                <h1>
-                    Go further.<br>
-                    Travel <em>better.</em>
-                </h1>
+<section class="hero">
 
-                <p>
-                    From airport arrivals to weekend escapes,
-                    find a ride that fits your plans.
-                    One enquiry is all it takes.
-                </p>
+    <div class="hero-left">
 
-                <a class="button" href="#booking">
-                    Request a ride ↗
-                </a>
+        <span class="hero-badge">
+            HYDERABAD & BEYOND
+        </span>
 
-                <div class="hero-tags">
-                    <span>Local &amp; outstation</span>
-                    <span>Solo &amp; group travel</span>
-                </div>
+        <h1>
+            Ride Smarter.<br>
+            Travel with
+            <span>Roshan Cabs.</span>
+        </h1>
 
-                <img
-                    src="/car.svg"
-                    alt="Illustration of a premium passenger car on a winding route"
-                >
+        <p class="hero-description">
+            From airport pickups to memorable road trips,
+            discover comfortable travel across Hyderabad
+            and beyond.
+        </p>
 
+        <!-- BOOKING FORM -->
+
+        <div class="booking" id="booking">
+
+            <div class="booking-heading">
+                <h2>Plan your next journey</h2>
+                <p>Share your details to receive a personalised quote.</p>
             </div>
 
-            <!-- BOOKING FORM -->
+            <div class="booking-tabs" id="bookingTabs"></div>
 
-            <div class="booking" id="booking">
+            <form id="trip">
 
-                <span class="eyebrow">
-                    LET'S GET MOVING
-                </span>
+                <input type="hidden"
+                       name="service"
+                       value="Airport transfer">
 
-                <h2>Plan your next ride</h2>
+                <div class="airport-options" id="airportOptions">
 
-                <p>
-                    Share your trip details for a personalised quote.
-                </p>
-
-                <form id="trip">
-
-                    <div class="fields">
-
-                        <label class="wide">
-                            Trip type
-
-                            <select name="service" required>
-                                <option>Airport transfer</option>
-                                <option>Hourly rental</option>
-                                <option>Outstation trip</option>
-                                <option>Hyderabad sightseeing</option>
-                                <option>Group travel</option>
-                            </select>
-                        </label>
-
-                        <label>
-                            Pickup location
-
-                            <input
-                                name="pickup"
-                                required
-                                maxlength="200"
-                                placeholder="Hotel, airport or address"
-                            >
-                        </label>
-
-                        <label>
-                            Destination / itinerary
-
-                            <input
-                                name="destination"
-                                required
-                                maxlength="200"
-                                placeholder="Where to?"
-                            >
-                        </label>
-
-                        <label>
-                            Pickup date
-
-                            <input
-                                type="date"
-                                name="date"
-                                required
-                            >
-                        </label>
-
-                        <label>
-                            Pickup time
-
-                            <input
-                                type="time"
-                                name="time"
-                                required
-                            >
-                        </label>
-
-                        <label>
-                            Passengers
-
-                            <input
-                                type="number"
-                                name="passengers"
-                                min="1"
-                                max="28"
-                                value="1"
-                                required
-                            >
-                        </label>
-
-                        <label>
-                            Vehicle preference
-
-                            <select name="vehicle">
-                                <option>Any suitable vehicle</option>
-                                <option>Sedan</option>
-                                <option>MPV / SUV</option>
-                                <option>Tempo Traveller</option>
-                                <option>Premium group van</option>
-                            </select>
-                        </label>
-
-                        <label>
-                            Your name
-
-                            <input
-                                name="name"
-                                autocomplete="name"
-                                required
-                                maxlength="100"
-                                placeholder="Full name"
-                            >
-                        </label>
-
-                        <label>
-                            Phone number
-
-                            <input
-                                name="phone"
-                                type="tel"
-                                autocomplete="tel"
-                                required
-                                placeholder="+91"
-                            >
-                        </label>
-
-                        <label class="wide">
-                            Email (optional)
-
-                            <input
-                                name="email"
-                                type="email"
-                                autocomplete="email"
-                            >
-                        </label>
-
-                        <label class="wide">
-                            Extra details
-
-                            <textarea
-                                name="notes"
-                                maxlength="1000"
-                                placeholder="Flight number, rental duration, return date or luggage"
-                            ></textarea>
-                        </label>
-
-                    </div>
-
-                    <label class="consent">
-                        <input type="checkbox" required>
-                        I agree to be contacted about this trip enquiry.
+                    <label>
+                        <input type="radio"
+                               name="airportDirection"
+                               value="pickup"
+                               checked>
+                        Airport pickup
                     </label>
 
-                    <button class="button full" type="submit">
-                        Send trip enquiry ↗
-                    </button>
+                    <label>
+                        <input type="radio"
+                               name="airportDirection"
+                               value="drop">
+                        Airport drop
+                    </label>
 
-                    <p class="small">
-                        No payment required.
-                        Your booking is subject to confirmation.
-                    </p>
+                </div>
 
-                    <p id="feedback" role="status"></p>
+                <div class="fields">
 
-                </form>
+                    <label>
+                        Pickup location
+                        <input name="pickup"
+                               required
+                               maxlength="200"
+                               placeholder="Enter pickup location">
+                    </label>
 
-            </div>
+                    <label>
+                        Drop location
+                        <input name="destination"
+                               required
+                               maxlength="200"
+                               placeholder="Enter destination">
+                    </label>
 
-        </section>
+                    <label>
+                        Travel date
+                        <input type="date"
+                               name="date"
+                               required>
+                    </label>
 
-        <!-- SERVICES SECTION -->
-<section class="section services-section" id="services">
+                    <label>
+                        Pickup time
+                        <input type="time"
+                               name="time"
+                               required>
+                    </label>
 
-    <div class="services-heading">
+                    <label>
+                        Passengers
+                        <input type="number"
+                               name="passengers"
+                               min="1"
+                               max="28"
+                               value="1"
+                               required>
+                    </label>
+
+                    <label>
+                        Vehicle type
+                        <select name="vehicle">
+                            <option>Any suitable vehicle</option>
+                            <option>Sedan</option>
+                            <option>MPV / SUV</option>
+                            <option>Tempo Traveller</option>
+                            <option>Premium group van</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Full name
+                        <input name="name"
+                               required
+                               maxlength="100"
+                               autocomplete="name"
+                               placeholder="Your name">
+                    </label>
+
+                    <label>
+                        Mobile number
+                        <input name="phone"
+                               type="tel"
+                               autocomplete="tel"
+                               required
+                               placeholder="+91">
+                    </label>
+
+                    <label class="wide">
+                        Email address (optional)
+                        <input name="email"
+                               type="email"
+                               autocomplete="email"
+                               placeholder="Your email">
+                    </label>
+
+                    <label class="wide">
+                        Additional details (optional)
+                        <textarea name="notes"
+                                  maxlength="1000"
+                                  placeholder="Flight number, return journey or special requirements"></textarea>
+                    </label>
+
+                </div>
+
+                <label class="consent">
+                    <input type="checkbox" required>
+                    I agree to be contacted regarding this trip.
+                </label>
+
+                <button type="submit" class="button full">
+                    Request My Ride â†’
+                </button>
+
+                <p class="small">
+                    No payment required. Subject to availability
+                    and confirmation.
+                </p>
+
+                <p id="feedback" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- 3D STYLE HERO VISUAL -->
+
+    <div class="hero-visual" id="heroVisual">
+
+        <div class="visual-orb"></div>
+
+        <div class="hero-illustration">
+
+            <img src="/assets/hero.webp"
+                 alt="Roshan Cabs travelling through Hyderabad"
+                 data-hero-image>
+
+        </div>
+
+        <div class="floating-location location-one">
+            <span class="location-dot"></span>
+            Hyderabad
+        </div>
+
+        <div class="floating-location location-two">
+            âœˆ RGIA Airport
+        </div>
+
+        <div class="floating-location location-three">
+            Charminar
+        </div>
+
+        <div class="route-line route-one"></div>
+        <div class="route-line route-two"></div>
+
+        <div class="hero-feature feature-one">
+            <span>âœ“</span>
+            Easy Trip Enquiry
+        </div>
+
+        <div class="hero-feature feature-two">
+            <span>âœ“</span>
+            Multiple Vehicle Options
+        </div>
+
+        <div class="hero-feature feature-three">
+            <span>âœ“</span>
+            Local & Outstation Travel
+        </div>
+
+        <div class="visual-caption">
+            YOUR CITY. YOUR JOURNEY.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= BENEFITS ================= -->
+
+<section class="benefits-strip">
+
+    <div><span>âœˆ</span> Airport Transfers</div>
+    <div><span>â—·</span> Flexible Rentals</div>
+    <div><span>â†—</span> Outstation Travel</div>
+    <div><span>â—‡</span> Vehicle Options</div>
+    <div><span>â—Ž</span> Group Journeys</div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section class="section reveal" id="services">
+
+    <div class="section-heading">
 
         <div>
-            <span class="eyebrow">
-                01 / OUR SERVICES
-            </span>
+            <span class="eyebrow">TRAVEL YOUR WAY</span>
 
             <h2>
-                Every journey.<br>
-                <span>A better ride.</span>
+                A better ride for
+                <span>every journey.</span>
             </h2>
         </div>
 
         <p>
-            From everyday city rides to long-distance
-            journeys, discover a better way to travel
-            with Roshan Cabs.
+            Discover flexible cab services for everyday travel,
+            business trips and family holidays.
         </p>
 
     </div>
@@ -398,234 +328,321 @@
 
 </section>
 
-        <!-- FLEET SECTION -->
+<!-- ================= DESTINATIONS ================= -->
 
-        <section class="section tinted" id="fleet">
+<section class="section destinations-section reveal"
+         id="destinations">
 
-            <span class="eyebrow">
-                02 / CHOOSE YOUR SPACE
-            </span>
-
-            <h2>Room for everyone.</h2>
-
-            <div class="cards fleet">
-
-                <article>
-                    <span class="number">01</span>
-                    <h3>Sedan</h3>
-
-                    <p>
-                        Up to 4 passengers.
-                        City rides and airport transfers.
-                    </p>
-                </article>
-
-                <article>
-                    <span class="number">02</span>
-                    <h3>MPV / SUV</h3>
-
-                    <p>
-                        Up to 7 passengers.
-                        Family trips and extra luggage.
-                    </p>
-                </article>
-
-                <article>
-                    <span class="number">03</span>
-                    <h3>Group vehicles</h3>
-
-                    <p>
-                        12–28 seats depending on vehicle availability.
-                    </p>
-                </article>
-
-            </div>
-
-            <p class="small">
-                Vehicle and luggage capacity will be
-                confirmed with your quote.
-            </p>
-
-        </section>
-
-        <!-- DESTINATIONS SECTION -->
-
-        <section class="section" id="destinations">
-
-            <span class="eyebrow">
-                03 / EXPLORE MORE
-            </span>
-
-            <h2>Make the journey yours.</h2>
-
-            <div class="cards destinations" id="destinationCards"></div>
-
-        </section>
-
-        <!-- BOOKING PROCESS -->
-
-        <section class="section process">
-
-            <span class="eyebrow">
-                04 / SIMPLE BOOKING
-            </span>
-
-            <h2>Three steps to your next ride.</h2>
-
-            <div class="cards">
-
-                <article>
-
-                    <span class="number">01</span>
-
-                    <h3>Tell us your plan</h3>
-
-                    <p>
-                        Choose your service and enter trip details.
-                    </p>
-
-                </article>
-
-                <article>
-
-                    <span class="number">02</span>
-
-                    <h3>Receive a quote</h3>
-
-                    <p>
-                        Our team contacts you to discuss
-                        pricing and availability.
-                    </p>
-
-                </article>
-
-                <article>
-
-                    <span class="number">03</span>
-
-                    <h3>Confirm and go</h3>
-
-                    <p>
-                        Agree on your itinerary and pickup arrangements.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- FAQ SECTION -->
-
-        <section class="section">
-
-            <h2>Frequently asked questions</h2>
-
-            <details>
-
-                <summary>
-                    Is my ride confirmed immediately?
-                </summary>
-
-                <p>
-                    No. Our team will confirm availability
-                    and pricing after reviewing your enquiry.
-                </p>
-
-            </details>
-
-            <details>
-
-                <summary>
-                    Can I book a return journey?
-                </summary>
-
-                <p>
-                    Yes. Select outstation travel and include
-                    your return date in the additional details.
-                </p>
-
-            </details>
-
-            <details>
-
-                <summary>
-                    Can I request a larger vehicle?
-                </summary>
-
-                <p>
-                    Yes. Select group travel and tell us your
-                    passenger and luggage requirements.
-                </p>
-
-            </details>
-
-            <details>
-
-                <summary>
-                    How is my information used?
-                </summary>
-
-                <p>
-                    Your details are stored for responding
-                    to and managing your trip enquiry.
-                    Contact the operator to request changes or deletion.
-                </p>
-
-            </details>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer>
+    <div class="section-heading">
 
         <div>
-            <strong data-brand>Roshan Cabs</strong>
-            <p>Hyderabad · Telangana · India</p>
+            <span class="eyebrow">EXPLORE MORE</span>
+
+            <h2>
+                Popular destinations
+                <span>from Hyderabad.</span>
+            </h2>
         </div>
 
-        <div class="contact">
-            <a data-call>Call us</a>
-            <a data-wa>WhatsApp</a>
-            <a href="/admin">Admin login</a>
+        <a href="#booking" class="outline-btn">
+            Plan a getaway â†—
+        </a>
+
+    </div>
+
+    <div class="destination-grid"
+         id="destinationCards"></div>
+
+</section>
+
+<!-- ================= FLEET ================= -->
+
+<section class="section fleet-section reveal" id="fleet">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">OUR VEHICLES</span>
+
+            <h2>
+                Find your
+                <span>perfect ride.</span>
+            </h2>
         </div>
 
-    </footer>
+        <p>
+            Choose a vehicle category that suits your passengers,
+            luggage and travel plans.
+        </p>
 
-    <!-- MOBILE CONTACT BAR -->
+    </div>
 
-    <aside class="sticky">
-        <a data-call>Call</a>
-        <a data-wa>WhatsApp</a>
-        <a href="#booking">Enquire</a>
-    </aside>
+    <div class="fleet-grid" id="fleetCards"></div>
 
-    <!-- FLOATING WHATSAPP BUTTON -->
+    <p class="small">
+        Actual vehicle models, passenger capacity and availability
+        will be confirmed with your quote.
+    </p>
 
-    <a
-        data-wa
-        class="whatsapp-float"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Roshan Cabs on WhatsApp"
-    >
+</section>
 
-        <span class="whatsapp-tooltip">
-            Chat with Roshan Cabs
-        </span>
+<!-- ================= BOOKING PROCESS ================= -->
 
-        <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-        >
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.1-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0a12 12 0 0 0-10.4 18L0 24l6.2-1.6A12 12 0 1 0 12 0zm0 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8z"/>
-        </svg>
+<section class="section reveal" id="process">
 
+    <div class="center-heading">
+
+        <span class="eyebrow">SIMPLE & CONVENIENT</span>
+
+        <h2>
+            Your journey starts
+            <span>in four steps.</span>
+        </h2>
+
+    </div>
+
+    <div class="process-grid">
+
+        <article class="process-card">
+            <div class="process-icon">01</div>
+            <h3>Choose your ride</h3>
+            <p>Select airport, hourly, outstation or group travel.</p>
+        </article>
+
+        <article class="process-card">
+            <div class="process-icon">02</div>
+            <h3>Enter your details</h3>
+            <p>Tell us your pickup, destination, date and time.</p>
+        </article>
+
+        <article class="process-card">
+            <div class="process-icon">03</div>
+            <h3>Receive your quote</h3>
+            <p>Our team will discuss pricing and availability.</p>
+        </article>
+
+        <article class="process-card">
+            <div class="process-icon">04</div>
+            <h3>Confirm and travel</h3>
+            <p>Confirm your trip arrangements and get ready.</p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ================= JOURNEY EXPERIENCE ================= -->
+
+<section class="section reveal">
+
+    <div class="experience-panel">
+
+        <div class="experience-content">
+
+            <span class="eyebrow">FROM PICKUP TO DESTINATION</span>
+
+            <h2>Every journey deserves comfort.</h2>
+
+            <p>
+                Whether you're travelling for work,
+                exploring Hyderabad or planning a family trip,
+                Roshan Cabs helps you arrange a ride
+                that fits your requirements.
+            </p>
+
+            <a href="#booking" class="gold-button">
+                Plan your journey â†’
+            </a>
+
+        </div>
+
+        <div class="journey-map"
+             aria-label="Illustrative journey route">
+
+            <div class="map-grid"></div>
+
+            <svg viewBox="0 0 500 250"
+                 class="map-route"
+                 aria-hidden="true">
+
+                <path d="M30 190 Q100 30 180 120 T320 100 T470 35"
+                      fill="none"
+                      stroke="#F2C94C"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-dasharray="9 10"/>
+
+            </svg>
+
+            <span class="map-pin start-pin">Pickup</span>
+            <span class="map-pin end-pin">Destination</span>
+
+            <div class="map-car">
+                <img src="/car.svg" alt="">
+            </div>
+
+            <span class="map-caption">
+                Illustrative journey
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="section faq-section reveal" id="faq">
+
+    <div class="faq-intro">
+
+        <span class="eyebrow">NEED HELP?</span>
+
+        <h2>
+            Frequently asked
+            <span>questions.</span>
+        </h2>
+
+        <p>
+            Everything you need to know before planning your ride.
+        </p>
+
+        <a data-wa class="button">
+            Chat on WhatsApp
+        </a>
+
+    </div>
+
+    <div class="faq-list">
+
+        <details>
+            <summary>How can I book a cab?</summary>
+            <p>
+                Complete the trip enquiry form.
+                Our team will contact you to discuss your booking.
+            </p>
+        </details>
+
+        <details>
+            <summary>Do you offer airport transfers?</summary>
+            <p>
+                Yes. You can request pickup or drop-off at
+                Rajiv Gandhi International Airport.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I book an outstation round trip?</summary>
+            <p>
+                Yes. Choose outstation travel and include
+                your return date in the additional details.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I request a cab for several hours?</summary>
+            <p>
+                Select hourly rental and share your required duration.
+            </p>
+        </details>
+
+        <details>
+            <summary>Is my ride confirmed immediately?</summary>
+            <p>
+                No. Your enquiry will be reviewed before
+                pricing and availability are confirmed.
+            </p>
+        </details>
+
+        <details>
+            <summary>How is my personal information used?</summary>
+            <p>
+                Your details are used to respond to and manage
+                your trip enquiry.
+            </p>
+        </details>
+
+    </div>
+
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="final-cta reveal">
+
+    <div>
+
+        <span class="eyebrow">LET'S GET MOVING</span>
+
+        <h2>Ready for your next journey?</h2>
+
+        <p>Hyderabad, outstation and everything in between.</p>
+
+    </div>
+
+    <a class="gold-button" href="#booking">
+        Request a ride â†’
     </a>
+
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div>
+        <h3 data-brand>Roshan Cabs</h3>
+        <p>Hyderabad Â· Telangana Â· India</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#destinations">Destinations</a>
+        <a data-call>Call Us</a>
+        <a data-wa>WhatsApp</a>
+        <a href="/admin">Admin Login</a>
+    </div>
+
+    <div class="copyright">
+        Â© <span id="year"></span> Roshan Cabs.
+    </div>
+
+</footer>
+
+<!-- ================= WHATSAPP ================= -->
+
+<a class="whatsapp-float"
+   data-wa
+   aria-label="Chat on WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+
+        <path fill="currentColor"
+              d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 2.4a10.6 10.6 0 1 1-5.9 19.4l-.5-.3-3.2.9.9-3.1-.3-.6A10.6 10.6 0 0 1 16 5.4Z"/>
+
+        <path fill="currentColor"
+              d="M11 10c-.4-.8-1.1-.7-1.5-.3-2 1.8-.7 5 1.8 7.6 2.7 2.8 6.2 4.5 8.5 2.9.6-.4 1-1.7.6-2l-3-1.5c-.4-.2-.7.1-1.2.8-.3.5-1 .1-2-.6-1.1-.7-2.4-2.2-2.5-2.8-.1-.4.5-.8.8-1.1.3-.4.1-.7-.1-1.1Z"/>
+
+    </svg>
+
+    <span class="whatsapp-tooltip">
+        Chat with Roshan Cabs
+    </span>
+
+</a>
+
+<div class="sticky">
+
+    <a data-call>Call</a>
+    <a data-wa>WhatsApp</a>
+    <a href="#booking">Enquire</a>
+
+</div>
 
 </body>
 </html>
+

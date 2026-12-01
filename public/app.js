@@ -1453,3 +1453,4 @@ if (document.readyState === 'loading') {
     initializeTwoStepBooking();
 
 }
+

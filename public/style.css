@@ -2466,3 +2466,306 @@ a[aria-disabled="true"]::before {
 '@ | Add-Content public/style.css -Encoding utf8
 
 Write-Host "Footer styling added" -ForegroundColor Green
+@'
+
+/* ==========================================
+   ROSHAN CABS - GOOGLE MAPS LOCATION
+========================================== */
+
+.office-section {
+    padding: 75px 5%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.office-heading {
+    margin-bottom: 35px;
+}
+
+.office-heading h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    margin-bottom: 10px;
+}
+
+.office-heading h2 span {
+    color: #118a66;
+}
+
+.office-heading p {
+    color: #61746d;
+    font-size: 15px;
+}
+
+/* LOCATION GRID */
+
+.office-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* OFFICE CONTACT PANEL */
+
+.office-info {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #0c5b3f,
+        #084632
+    );
+
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 38px;
+
+    box-shadow:
+        0 20px 50px rgba(12, 91, 63, 0.12);
+}
+
+.office-info::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: -150px;
+    right: -100px;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.office-badge {
+    display: inline-block;
+
+    background: #f2c94c;
+    color: #173b34;
+
+    padding: 6px 12px;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 22px;
+}
+
+.office-info h3 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.office-tagline {
+    color: #d5eee3;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.office-detail {
+    padding: 17px 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.office-label {
+    display: block;
+    color: #f2c94c;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+.office-detail address {
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.9;
+    color: #e5f3eb;
+}
+
+.office-detail a {
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    transition: color .25s ease;
+}
+
+.office-detail a:hover {
+    color: #f2c94c;
+}
+
+/* CONTACT ACTION BUTTONS */
+
+.office-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.office-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 18px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.office-direction {
+    background: #f2c94c;
+    color: #173b34;
+}
+
+.office-whatsapp {
+    background: #ffffff;
+    color: #0c5b3f;
+}
+
+.office-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+/* INTERACTIVE GOOGLE MAP */
+
+.office-map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    min-height: 460px;
+    min-width: 0;
+
+    padding: 10px;
+    background: #ffffff;
+
+    border: 1px solid #dce8e1;
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 45px rgba(12,91,63,.08);
+}
+
+.office-map iframe {
+    display: block;
+    flex: 1;
+
+    width: 100%;
+    min-height: 420px;
+
+    border: 0;
+    border-radius: 14px;
+}
+
+.map-listing-link {
+    display: block;
+
+    padding: 15px 10px 5px;
+
+    color: #0c5b3f;
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.map-listing-link:hover {
+    color: #118a66;
+    text-decoration: underline;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .office-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .office-section {
+        padding: 50px 5%;
+    }
+
+    .office-map {
+        min-height: 380px;
+    }
+
+    .office-map iframe {
+        min-height: 350px;
+    }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .office-info {
+        padding: 25px;
+        border-radius: 16px;
+    }
+
+    .office-info h3 {
+        font-size: 26px;
+    }
+
+    .office-buttons {
+        flex-direction: column;
+    }
+
+    .office-buttons a {
+        width: 100%;
+    }
+
+    .office-map {
+        padding: 7px;
+        border-radius: 16px;
+        min-height: 320px;
+    }
+
+    .office-map iframe {
+        min-height: 300px;
+        border-radius: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .office-buttons a,
+    .office-detail a {
+        transition: none;
+    }
+
+    .office-buttons a:hover {
+        transform: none;
+    }
+
+}
+
+/* END OF GOOGLE MAPS LOCATION SECTION */
+
+'@ | Add-Content public/style.css -Encoding utf8
+
+Write-Host "Google Maps styling added" -ForegroundColor Green

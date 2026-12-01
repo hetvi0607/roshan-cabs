@@ -327,7 +327,7 @@ function createApp(options = {}) {
                 "script-src 'self'; " +
                 "img-src 'self' data:; " +
                 "object-src 'none'; " +
-                "frame-ancestors 'none'; " +
+                "frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; " +
                 "base-uri 'none'; " +
                 "form-action 'self'"
 
@@ -1162,4 +1162,5 @@ module.exports = {
 };
 
 // END OF ROSHAN CABS BACKEND SERVER
+
 
